@@ -147,5 +147,65 @@
               parent="menu_leave_configuration"
               action="action_hr_leave_type" sequence="10"/>
 
+    <!-- ═══════════════════════════════════════════════════
+     WIZARD — Bulk Approval popup
+     ═══════════════════════════════════════════════════ -->
+<record id="view_hr_leave_wizard_form" model="ir.ui.view">
+    <field name="name">hr.leave.approval.wizard.form</field>
+    <field name="model">hr.leave.approval.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Bulk Approve Leave Requests">
+            <group string="Date Range">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="pending_count" readonly="1"/>
+            </group>
+            <group string="Note">
+                <field name="note"/>
+            </group>
+            <footer>
+                <button name="action_bulk_approve"
+                        string="Approve All"
+                        type="object"
+                        class="btn-primary"/>
+                <button string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+
+<!-- Action to open the wizard as a popup -->
+<record id="action_hr_leave_approval_wizard" model="ir.actions.act_window">
+    <field name="name">Bulk Approve Requests</field>
+    <field name="res_model">hr.leave.approval.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+</record>
+
+<!-- Menu item for the wizard -->
+<menuitem id="menu_leave_bulk_approve"
+          name="Bulk Approve"
+          parent="menu_leave_requests"
+          action="action_hr_leave_approval_wizard"
+          groups="employee_leave.group_leave_manager"
+          sequence="20"/>
+
+<!-- ═══════════════════════════════════════════════════
+     CRON JOB — runs daily to auto-cancel old requests
+     ═══════════════════════════════════════════════════ -->
+<record id="ir_cron_auto_cancel_leaves" model="ir.cron">
+    <field name="name">Auto Cancel Old Leave Requests</field>
+    <field name="model_id" ref="model_hr_leave_request"/>
+    <field name="state">code</field>
+    <field name="code">
+        model.action_auto_cancel_old_requests()
+    </field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active">True</field>
+</record>
+
 </data>
 </odoo>

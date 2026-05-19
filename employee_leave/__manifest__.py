@@ -8,6 +8,7 @@
     'category': 'Human Resources',
     'depends': ['base', 'mail'],
     'data': [
+        'security/security.xml',
         'security/ir.model.access.csv',
         'views/leave_views.xml',
     ],

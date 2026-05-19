@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- Group 1: Leave Manager -->
+    <record id="group_leave_manager" model="res.groups">
+        <field name="name">Leave Manager</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group 2: Employee -->
+    <record id="group_leave_employee" model="res.groups">
+        <field name="name">Employee</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Record rule: employees only see their OWN requests -->
+    <record id="rule_leave_request_employee" model="ir.rule">
+        <field name="name">Employee sees own requests only</field>
+        <field name="model_id" ref="model_hr_leave_request"/>
+        <field name="groups" eval="[(4, ref('group_leave_employee'))]"/>
+        <field name="domain_force">[('employee_name', '=', user.name)]</field>
+        <field name="perm_read"   eval="True"/>
+        <field name="perm_write"  eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</data>
+</odoo>
