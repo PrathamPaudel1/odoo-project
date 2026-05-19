@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <record id="view_hr_leave_type_list" model="ir.ui.view">
+        <field name="name">hr.leave.type.list</field>
+        <field name="model">hr.leave.type</field>
+        <field name="arch" type="xml">
+            <list string="Leave Types">
+                <field name="name"/>
+                <field name="max_days"/>
+                <field name="requires_approval"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_type_form" model="ir.ui.view">
+        <field name="name">hr.leave.type.form</field>
+        <field name="model">hr.leave.type</field>
+        <field name="arch" type="xml">
+            <form string="Leave Type">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="max_days"/>
+                        <field name="requires_approval"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_leave_type" model="ir.actions.act_window">
+        <field name="name">Leave Types</field>
+        <field name="res_model">hr.leave.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_hr_leave_request_list" model="ir.ui.view">
+        <field name="name">hr.leave.request.list</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <list string="Leave Requests"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-warning="state == 'confirmed'">
+                <field name="employee_name"/>
+                <field name="leave_type_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="number_of_days"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_request_form" model="ir.ui.view">
+        <field name="name">hr.leave.request.form</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request">
+                <header>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve"
+                            type="object" class="btn-success"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_reject" string="Reject"
+                            type="object" class="btn-danger"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object"
+                            invisible="state not in ('rejected','cancelled')"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object"
+                            invisible="state in ('cancelled','rejected')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Employee Details">
+                            <field name="department"/>
+                            <field name="leave_type_id"/>
+                        </group>
+                        <group string="Leave Period">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="number_of_days" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reason">
+                            <field name="reason"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_request_search" model="ir.ui.view">
+        <field name="name">hr.leave.request.search</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_name"/>
+                <field name="leave_type_id"/>
+                <filter name="filter_approved" string="Approved"
+                        domain="[('state','=','approved')]"/>
+                <filter name="filter_confirmed" string="Waiting Approval"
+                        domain="[('state','=','confirmed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_leave_request" model="ir.actions.act_window">
+        <field name="name">Leave Requests</field>
+        <field name="res_model">hr.leave.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_leave_tracker_root"
+              name="Leave Tracker" sequence="10"/>
+
+    <menuitem id="menu_leave_requests" name="Leave Requests"
+              parent="menu_leave_tracker_root" sequence="10"/>
+
+    <menuitem id="menu_leave_request_all" name="All Requests"
+              parent="menu_leave_requests"
+              action="action_hr_leave_request" sequence="10"/>
+
+    <menuitem id="menu_leave_configuration" name="Configuration"
+              parent="menu_leave_tracker_root" sequence="20"/>
+
+    <menuitem id="menu_leave_types" name="Leave Types"
+              parent="menu_leave_configuration"
+              action="action_hr_leave_type" sequence="10"/>
+
+</data>
+</odoo>

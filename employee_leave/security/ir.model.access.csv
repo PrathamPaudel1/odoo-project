@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_leave_type_all,access.hr.leave.type.all,model_hr_leave_type,base.group_user,1,1,1,1
+access_hr_leave_request_all,access.hr.leave.request.all,model_hr_leave_request,base.group_user,1,1,1,1
+access_hr_leave_wizard,access.hr.leave.wizard,model_hr_leave_approval_wizard,base.group_user,1,1,1,1
