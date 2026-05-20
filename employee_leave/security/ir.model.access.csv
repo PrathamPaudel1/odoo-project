@@ -1,4 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hr_leave_type_all,access.hr.leave.type.all,model_hr_leave_type,base.group_user,1,1,1,1
-access_hr_leave_request_all,access.hr.leave.request.all,model_hr_leave_request,base.group_user,1,1,1,1
-access_hr_leave_wizard,access.hr.leave.wizard,model_hr_leave_approval_wizard,base.group_user,1,1,1,1
+access_leave_type_manager,leave.type.manager,model_hr_leave_type,group_leave_manager,1,1,1,1
+access_leave_type_employee,leave.type.employee,model_hr_leave_type,group_leave_employee,1,0,0,0
+access_leave_request_manager,leave.request.manager,model_hr_leave_request,group_leave_manager,1,1,1,1
+access_leave_request_employee,leave.request.employee,model_hr_leave_request,group_leave_employee,1,1,1,0
+access_leave_wizard_manager,leave.wizard.manager,model_hr_leave_approval_wizard,group_leave_manager,1,1,1,1
+access_leave_wizard_employee,leave.wizard.employee,model_hr_leave_approval_wizard,group_leave_employee,1,1,1,1
